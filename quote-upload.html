@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Quote & Upload | Big Daddy Graphics</title>
+<link rel="stylesheet" href="nick.css"></head><body>
+<header class="topbar">
+<a class="brand" href="index.html"><img src="assets/pdfimg_5.jpeg" alt="Big Daddy Graphics logo"></a>
+
+<nav class="nav"><a href="index.html">HOME</a>
+<a href="apparel_again.html">APPAREL</a>
+<a class="active" href="quote-upload.html">UPLOAD</a>
+<a href="about.html">ABOUT</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+</header>
+<section class="hero">
+    <div>
+        <h1>BIG DADDY GRAPHICS</h1>
+    <p>PERRYSBURG, OHIO</p>
+<a class="call" href="tel:4198720338">GIVE US A CALL</a>
+    </div>
+</section>
+<button id="theme-toggle" aria-pressed="false">🌙 Dark mode</button>
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121212;
+    --text: #e8e8e8;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.25s, color 0.25s;
+  }
+
+  #theme-toggle {
+    padding: 8px 14px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const isDark = theme === "dark";
+    btn.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+    btn.setAttribute("aria-pressed", isDark);
+  }
+
+  // Load saved choice, or fall back to the visitor's system preference
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || "light");
+
+  btn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+</script>
+<section class="quote-intro">
+    <h2>Quote &amp; Upload</h2>
+    <h3>REQUEST A QUOTE AND SEND ARTWORK</h3>
+<p>Student demonstration only. Use fictional project details and sample files; nothing is sent.</p>
+</section>
+<section class="steps">
+    <div>
+        <b>1. REQUEST A QUOTE</b>
+    <span>Tell us what you need printed.</span>
+</div>
+<div>
+    <b>2. UPLOAD ARTWORK</b>
+    <span>Send files for review.</span>
+</div>
+<div>
+    <b>3. REVIEW &amp; CONFIRM</b>
+    <span>We’ll send a quote and next steps.</span>
+</div>
+</section>
+<main class="quote-layout">
+    <form id="quoteForm">
+        <h3>REQUEST A QUOTE</h3>
+    <div class="form-grid">
+        <label class="field">Project name<input name="project" placeholder="Project name" required>
+        </label>
+    <label class="field">Email address<input name="email" type="email" placeholder="Email address" required>
+</label>
+<label class="field">Quantity
+    <input name="quantity" type="number" min="1" placeholder="Quantity">
+</label>
+<label class="field">Deadline<input name="deadline" type="date">
+</label>
+<label class="field full">Notes<textarea name="notes" placeholder="Tell us about your project">   
+</textarea>
+</label>
+</div>
+<button class="submit" type="submit">SEND REQUEST
+</button>
+<h3>UPLOAD ARTWORK</h3>
+<label class="drop" for="artwork">⇧<strong>Click to browse sample files</strong>
+    <span>Max 50 MB per file</span>
+    <input id="artwork" type="file" multiple></label>
+    <div class="filelist" id="filelist"></div>
+    <button class="submit" type="button" id="upload">UPLOAD FILES</button>
+</form>
+</main>
+<footer class="footer" id="footer">
+    <div>
+        <strong>BIG DADDY<br>GRAPHICS</strong>
+    <small>PERRYSBURG, OHIO</small>
+    <small>ASI &nbsp; | &nbsp; BBB ACCREDITED BUSINESS</small>
+</div>
+<div class="contact">◎ &nbsp; f<br>(419) 872 - 0338<br>mindy@bigdaddy-graphics.com</div>
+<p class="disclaimer">This website is a student project created for educational purposes. It is not the official website of Big Daddy Graphics. Please do not submit real orders, quote requests, or personal information.</p>
+</footer>
+<script>const picker=document.getElementById('artwork'),list=document.getElementById('filelist');picker.addEventListener('change',()=>{const files=[...picker.files];list.textContent=files.length?files.map(f=>`${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`).join(' · '):'';const tooBig=files.filter(f=>f.size>50*1024*1024);if(tooBig.length)list.textContent+=' — Files must be 50 MB or smaller.'});document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();alert('Demo only: no request was sent.');});document.getElementById('upload').addEventListener('click',()=>{if(!picker.files.length){alert('Please choose artwork files first.');return;}if([...picker.files].some(f=>f.size>50*1024*1024)){alert('Each file must be 50 MB or smaller.');return;}alert('Demo only: no files were uploaded.');});</script></body></html>
