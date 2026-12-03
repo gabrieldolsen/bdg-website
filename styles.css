@@ -1,0 +1,423 @@
+/* BASIC PAGE STYLES */
+
+@import url('https://googleapis.com');
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #fff;
+    color: #1e1e1e;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 21px;
+}
+
+/* TOP NAVIGATION */
+.nav-bar {
+    min-height: 64px;
+    padding: 8px 5.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+}
+.logo img { display: block; width: auto; height: 42px; }
+nav a {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 7px 12px;
+    border-radius: 5px;
+    color: #1e1e1e;
+    font-size: 12px;
+    text-decoration: none;
+}
+nav a:hover { background: #efefef; }
+.menu-button {
+    display: none;
+    padding: 7px 10px;
+    border: 0;
+    background: transparent;
+    color: #1e1e1e;
+    font-size: 20px;
+}
+
+nav a.active { background: #6fccdd; }
+.menu-button {
+    display: none;
+    padding: 7px 10px;
+    border: 0;
+    background: transparent;
+    color: #1e1e1e;
+    font-size: 20px;
+}
+
+/* HERO */
+.hero-banner {
+    padding: 150px 20px 150px;
+    background-image: url("images/hero-banner.png");
+    background-position: center;
+    background-size: cover;
+    color: #fff;
+    text-align: center;
+}
+.hero-banner h1 {
+    margin: 0;
+    font-family: BBH Hegarty, "Arial Black", Arial, sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.hero-banner h2 { margin: 0 0 20px; font-size: 21px; }
+.hero-button, .green-button {
+    display: inline-block;
+    padding: 9px 27px;
+    border-radius: 22px;
+    background: #6abd45;
+    color: #1e1e1e;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+.hero-button:hover, .green-button:hover { background: #3da629; }
+
+/* COMMUNITY FAVORITES AND PARTNERS */
+.content-section { padding: 30px 5.5% 5px; margin-top: 80px;}
+.content-section h2, .store-contact h2 {
+    margin: 0 0 8px;
+    color: #6fccdd;
+    font-family: BBH Hegarty, "Arial Black", Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.section-intro {
+    max-width: 850px;
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.25;
+}
+.green-button { min-width: 170px; padding: 9px 22px; text-align: center; }
+.item-grid { display: flex; gap: 6%; margin-top: 22px; }
+.item { width: 29.33%; min-width: 0; }
+.item img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+.item h3 {
+    margin: 10px 0 0;
+    font-family: BBH Hegarty, "Arial Black", Arial, sans-serif;
+    font-size: 21px;
+    line-height: 1.15;
+}
+.partners-section { padding-top: 28px; }
+
+/* STORE MAP AND CONTACT DETAILS */
+.store-contact { display: flex; gap: 6%; padding: 35px 5.5% 55px; }
+.store-map, .store-message { width: 47%; margin-top: 80px; }
+.store-map iframe { display: block; width: 100%; height: 350px; border: 0; }
+.contact-details { margin: 14px 0 0; padding: 0; list-style: none; }
+.contact-details li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0;
+    font-size: 16px;
+}
+.contact-details i {
+    display: flex;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #6abd45;
+    color: #fff;
+}
+.contact-details a { color: #1e1e1e; text-decoration: none; }
+
+/* DARK FOOTER */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5.5%;
+    background: #1e1e1e;
+    color: #fff;
+}
+.footer-logo h3 {
+    margin: 0;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 21px;
+    line-height: 1;
+}
+.footer-logo p { margin: 3px 0 12px; font-size: 10px; }
+.footer-partners { display: flex; align-items: center; gap: 18px; }
+.footer-partners img { max-width: 105px; max-height: 32px; object-fit: contain; }
+.footer-contact { text-align: right; font-size: 12px; }
+.footer-contact p { margin: 8px 0; }
+.footer-contact a { color: #6abd45; text-decoration: none; }
+.footer-social { display: flex; justify-content: flex-end; gap: 18px; margin-bottom: 8px; }
+.footer-social a { color: #fff; font-size: 19px; }
+
+/* MOBILE PAGE LAYOUT */
+@media screen and (max-width: 760px) {
+    .nav-bar { min-height: 42px; padding: 5px 6%; }
+    .logo img { height: 28px; }
+    .menu-button { display: block; }
+    .nav-bar nav {
+        display: none;
+        position: absolute;
+        z-index: 2;
+        top: 42px;
+        right: 0;
+        left: 0;
+        padding: 10px 6%;
+        background: #fff;
+    }
+    .nav-bar nav.menu-open {
+        display: block;
+    }
+    .nav-bar nav a {
+        display: block; margin: 5px 0;
+    }
+    .hero-banner {
+        padding: 150px 12px 150px;
+    }
+    .hero-banner h1
+    { font-size: 32px;
+    }
+    .hero-banner h2
+    { font-size: 18px; margin-bottom: 12px;
+    }
+    .hero-button, .green-button
+    { padding: 7px 22px; font-size: 12px;
+    }
+    .content-section {
+        padding: 22px 11% 0;
+    }
+    .content-section h2, .store-contact h2 {
+        font-size: 32px;
+    }
+    .section-intro {
+        font-size: 16px; line-height: 1.2;
+    }
+    .green-button {
+        min-width: 145px;
+    }
+    .item-grid {
+        display: block; margin-top: 14px;
+    }
+    .item {
+        width: 100%; margin-bottom: 22px;
+    }
+    .item img {
+        width: 100%;
+    }
+    .item h3 {
+        margin-top: 5px; font-size: 18px;
+    }
+    .partners-section {
+        padding-top: 10px;
+    }
+    .store-contact {
+        display: block; padding: 12px 11% 35px;
+    }
+    .store-map, .store-message {
+        width: 100%;
+    }
+    .store-map iframe {
+        height: 125px; }
+    .store-message { margin-top: 20px;
+    }
+    .contact-details {
+        margin-top: 8px;
+    }
+    .contact-details li {
+        gap: 10px; margin: 8px 0; font-size: 14px;
+    }
+    .contact-details i {
+        flex-basis: 23px; width: 23px; height: 23px; font-size: 10px;
+    }
+    .site-footer {
+        gap: 12px; padding: 18px 6%;
+    }
+    .footer-logo h3 {
+        font-size: 13px;
+    }
+    .footer-logo p {
+        font-size: 7px; margin-bottom: 8px;
+    }
+    .footer-partners {
+        gap: 8px;
+    }
+    .footer-partners img {
+        max-width: 65px; max-height: 20px;
+    }
+    .footer-contact {
+        font-size: 8px;
+    }
+    .footer-social {
+        gap: 12px;
+    }
+    .footer-social a {
+        font-size: 14px;
+    }
+}
+
+.footer {
+    
+    background-color: #1E1E1E;
+    padding: 30px;
+    color: white;
+   
+}
+
+
+
+.footer-container {
+    padding: 15px;
+    margin: 0 auto;
+    align-items: flex-start;
+    background-color: #1E1E1E;
+    color: white;
+    max-width: 1350px;
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.foot {
+    font-family: "BBH Hegarty", sans-serif;
+    font-size: 34px;
+    margin: 5px 0 0;
+}
+
+.add {
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    margin: 0;
+}
+
+.footer-logos {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    margin-top: 45px;
+}
+
+.footer-logos img {
+    width: 160px;
+    height: 65px;
+    object-fit: contain;
+    
+}
+
+
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    
+}
+
+
+
+.insta{
+    font-size: 50px;
+    color: white;
+    
+    
+}
+
+
+.face{
+    font-size: 50px;
+    color: white;
+    
+    
+}
+
+
+.footer-contact {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.number,
+.mail {
+    font-family: "Inter", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #6abd45;
+    margin: 20px 0;
+}
+.disclaimer{
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    margin: 20px 0;
+    padding-left: 10px;
+}
+
+@media (max-width: 700px) {
+
+    .footer {
+        padding: 35px 20px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .footer-left {
+        align-items: center;
+    }
+
+    .foot {
+        font-size: 25px;
+    }
+
+    .footer-logos {
+        
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .footer-logos img {
+        width: 115px;
+        height: 55px;
+    }
+
+    .footer-right {
+        align-items: center;
+    }
+
+    .footer-contact {
+        text-align: center;
+    }
+
+    .number,
+    .mail {
+        font-size: 15px;
+    }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Big Daddy Graphics | Upload</title>
+        <link rel="stylesheet" href="styles.css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+</head>
+
+<body>
+    <header class="nav-bar">
+        <a class="logo" href="index.html"><img src="images/bdg-logo.png" alt="Big Daddy Graphics"></a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav id="primaryNav">
+            <a href="index.html">HOME</a>
+            <a href="apparel.html">APPAREL</a>
+            <a href="past-work.html">PAST WORK</a>
+            <a href="upload.html" class="active">UPLOAD</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+    
+    <script>
+        // Show or hide the navigation links on small screens.
+        const menuButton = document.getElementById("menuButton");
+        const primaryNav = document.getElementById("primaryNav");
+        menuButton.addEventListener("click", function () {
+            primaryNav.classList.toggle("menu-open");
+            menuButton.setAttribute("aria-expanded", primaryNav.classList.contains("menu-open"));
+        });
+    </script>
+    
+    </body>
+    
